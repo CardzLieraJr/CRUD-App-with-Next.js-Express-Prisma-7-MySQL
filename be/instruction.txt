@@ -1,0 +1,399 @@
+# Backend Setup (Node.js + Express + Prisma + MySQL)
+
+## 1. Create the Backend Project
+
+```bash
+cd ..
+mkdir backend
+cd backend
+npm init -y
+```
+
+---
+
+## 2. Install Dependencies
+
+```bash
+npm install express cors dotenv prisma @prisma/client
+npm install --save-dev nodemon
+```
+
+Initialize Prisma:
+
+```bash
+npx prisma init
+```
+
+---
+
+## 3. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+**.env**
+
+```env
+DATABASE_URL="mysql://root:root@localhost:3306/crud_nextjs"
+PORT=5000
+```
+
+> **Note:** Replace `root:root` with your MySQL username and password if they are different.
+
+---
+
+## 4. Configure Prisma Schema
+
+Edit `prisma/schema.prisma`.
+
+```prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       Float
+  description String?
+  createdAt   DateTime @default(now())
+}
+```
+
+---
+
+## 5. Create the Database
+
+Create a MySQL database named:
+
+```text
+crud_nextjs
+```
+
+---
+
+## 6. Generate Prisma Client & Run Migration
+
+```bash
+npx prisma generate
+npx prisma migrate dev --name init
+```
+
+---
+
+## 7. Install Prisma MariaDB Adapter
+
+If you want to use Prisma's MariaDB adapter:
+
+```bash
+npm install @prisma/adapter-mariadb mariadb
+```
+
+---
+
+## 8. Create Prisma Client
+
+**src/prisma.js**
+
+```javascript
+const { PrismaClient } = require("@prisma/client");
+const { PrismaMariaDb } = require("@prisma/adapter-mariadb");
+
+const adapter = new PrismaMariaDb({
+  host: "localhost",
+  user: "root",
+  password: "root",
+  database: "crud_nextjs",
+  connectionLimit: 5,
+});
+
+const prisma = new PrismaClient({
+  adapter,
+});
+
+module.exports = prisma;
+```
+
+> **Note:** If you are using standard MySQL with Prisma, you can simply use:
+
+```javascript
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+module.exports = prisma;
+```
+
+---
+
+## 9. (Optional) Prisma Configuration
+
+**prisma.config.ts**
+
+```typescript
+import "dotenv/config";
+import { defineConfig } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: {
+    path: "prisma/migrations",
+  },
+  datasource: {
+    url: process.env.DATABASE_URL,
+  },
+});
+```
+
+---
+
+
+## 10. src/services/productService.js
+```
+const prisma = require("../prisma");
+
+
+exports.getProducts = () => {
+
+    return prisma.product.findMany();
+
+};
+
+
+exports.createProduct = (data)=>{
+
+    return prisma.product.create({
+        data
+    });
+
+};
+
+
+exports.deleteProduct = (id)=>{
+
+    return prisma.product.delete({
+        where:{
+            id:Number(id)
+        }
+    });
+
+};
+```
+
+---
+
+## 11. src/controllers/productController.js
+```
+const service = require("../services/productService");
+
+
+exports.getAll = async(req,res)=>{
+
+    const products = await service.getProducts();
+
+    res.json(products);
+
+};
+
+
+
+exports.create = async(req,res)=>{
+
+    const product = await service.createProduct(req.body);
+
+    res.json(product);
+
+};
+
+
+
+exports.remove = async(req,res)=>{
+
+    await service.deleteProduct(req.params.id);
+
+    res.json({
+        message:"Deleted"
+    });
+
+};
+```
+
+---
+
+## 12. src/routes/productRoutes.js
+```
+const router = require("express").Router();
+
+const controller =
+require("../controllers/productController");
+
+
+router.get(
+"/",
+controller.getAll
+);
+
+
+router.post(
+"/",
+controller.create
+);
+
+
+router.delete(
+"/:id",
+controller.remove
+);
+
+
+module.exports = router;
+```
+---
+
+
+
+## 13. src/app.js
+
+```javascript
+const express = require("express");
+const cors = require("cors");
+
+const productRoutes = require("./routes/productRoutes");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/products", productRoutes);
+
+module.exports = app;
+```
+
+---
+
+## 14. Create Express Server
+
+### src/server.js
+
+```javascript
+require("dotenv").config();
+
+const app = require("./app");
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+```
+
+---
+
+## 15. Recommended Project Structure
+
+```text
+backend/
+│
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── src/
+│   ├── server.js
+│   ├── app.js
+│   ├── prisma.js
+│   │
+│   ├── routes/
+│   │   └── productRoutes.js
+│   │
+│   ├── controllers/
+│   │   └── productController.js
+│   │
+│   └── services/
+│       └── productService.js
+│
+├── .env
+├── package.json
+└── prisma.config.ts
+```
+
+---
+
+## 16. Configure package.json
+
+Add the following scripts:
+
+```json
+{
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
+  }
+}
+```
+
+---
+
+## 17. Run the Server
+
+```bash
+npm run dev
+```
+
+Expected output:
+
+```text
+Server running on port 5000
+```
+
+---
+
+## 18. Test the API
+
+## 19. Get All Products
+
+```http
+GET http://localhost:5000/api/products
+```
+
+---
+
+## 20. Verify Prisma Connection
+
+Check migration status:
+
+```bash
+npx prisma migrate status
+```
+
+Open Prisma Studio:
+
+```bash
+npx prisma studio
+```
+
+---
+
+## 21. Technology Stack
+
+- Node.js
+- Express.js
+- Prisma ORM
+- MySQL / MariaDB
+- dotenv
+- CORS
+- Nodemon
+
+---
+
+## 22. Notes
+
+- Ensure MySQL is running before starting the backend.
+- Update the `.env` file with your own database credentials.
+- Run `npx prisma generate` whenever you modify `schema.prisma`.
+- Run `npx prisma migrate dev --name <migration_name>` whenever you change the database schema.
