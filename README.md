@@ -152,8 +152,17 @@ npx prisma studio
 
 # Check migration status
 npx prisma migrate status
+
 ```
 
 ## License
 
 For learning and development purposes.
+
+## 👨‍💻 Author
+
+```
+Ricardo Liera Jr
+Senior Full Stack Developer
+```
+

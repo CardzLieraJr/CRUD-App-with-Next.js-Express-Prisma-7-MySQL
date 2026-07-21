@@ -166,3 +166,11 @@ npx prisma studio
 -   Start MySQL before running the backend.
 -   Run `npx prisma generate` after editing `schema.prisma`.
 -   Run a new migration whenever the schema changes.
+
+
+## 👨‍💻 Author
+
+```
+Ricardo Liera Jr
+Senior Full Stack Developer
+```
