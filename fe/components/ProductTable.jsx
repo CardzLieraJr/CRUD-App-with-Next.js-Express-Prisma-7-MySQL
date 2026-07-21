@@ -30,7 +30,7 @@ export default function ProductTable({
 
       </thead>
 
-      <tbody>
+      <tbody className="text-white">
 
         {products.map((item) => (
 

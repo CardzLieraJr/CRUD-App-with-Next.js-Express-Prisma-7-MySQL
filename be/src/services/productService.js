@@ -16,6 +16,16 @@ exports.createProduct = (data)=>{
 
 };
 
+exports.updateProduct = (id, data)=>{
+
+    return prisma.product.update({
+        where:{
+            id:Number(id)
+        },
+        data
+    });
+
+};
 
 exports.deleteProduct = (id)=>{
 

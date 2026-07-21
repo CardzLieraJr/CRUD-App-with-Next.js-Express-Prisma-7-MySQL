@@ -59,7 +59,7 @@ export default function ProductForm({
         onChange={(e) =>
           setForm({
             ...form,
-            price: e.target.value,
+            price: Number(e.target.value),
           })
         }
       />

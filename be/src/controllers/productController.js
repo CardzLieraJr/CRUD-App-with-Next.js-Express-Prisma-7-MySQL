@@ -21,6 +21,32 @@ exports.create = async(req,res)=>{
 
 
 
+exports.update = async(req,res)=>{
+
+    try {
+
+        const product = await service.updateProduct(
+            req.params.id,
+            {
+                ...req.body,
+                price: Number(req.body.price)
+            }
+        );
+
+        res.json(product);
+
+    } catch(error){
+
+        res.status(500).json({
+            message:error.message
+        });
+
+    }
+
+};
+
+
+
 exports.remove = async(req,res)=>{
 
     await service.deleteProduct(req.params.id);

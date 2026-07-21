@@ -58,7 +58,7 @@ export default function Products() {
 
   return (
 
-<div className="min-h-screen bg-gray-900 py-10">
+<div className="min-h-screen bg-gray-900 py-10 text-black">
   <div className="max-w-6xl mx-auto px-6">
 
     <h1 className="text-4xl font-bold text-white">
