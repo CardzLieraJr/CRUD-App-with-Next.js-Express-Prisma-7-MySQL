@@ -218,5 +218,6 @@ Change Next.js port:
 # 👨‍💻 Author
 
 ```
+Ricardo Liera Jr
 Senior Full Stack Developer
 ```
