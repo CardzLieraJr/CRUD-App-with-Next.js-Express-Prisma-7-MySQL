@@ -1,36 +1,201 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CRUD Next.js Frontend
 
-## Getting Started
+Frontend application for Product CRUD system built with **Next.js 16**, **React**, **Tailwind CSS**, and **Axios**.
 
-First, run the development server:
+This frontend connects to a Node.js + Express + Prisma + MySQL backend API.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🚀 Tech Stack
+
+- Next.js 16 (App Router)
+- React.js
+- Tailwind CSS
+- Axios
+- JavaScript
+- ESLint
+
+---
+
+## 📁 Project Structure
+```
+frontend/
+│
+├── app/
+│ ├── products/
+│ │ └── page.jsx
+│ │
+│ ├── layout.js
+│ ├── page.js
+│ └── globals.css
+│
+├── components/
+│ ├── ProductForm.jsx
+│ └── ProductTable.jsx
+│
+├── lib/
+│ └── axios.js
+│
+├── package.json
+├── next.config.js
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# ⚙️ Installation
 
-## Learn More
+Clone the repository:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone git@github.com:CardzLieraJr/CRUD-App-with-Next.js-Express-Prisma-7-MySQL.git
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Go to frontend folder:
+cd fe
+```
+npm install
+```
 
-## Deploy on Vercel
+# 🔧 Environment Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create a .env.local file:
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+frontend/
+│
+├── .env.local
+├── app/
+├── components/
+└── package.json
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# ▶️ Run Development Server
+Start Next.js:
+```
+npm run dev
+```
+
+Application will run:
+```
+http://localhost:3000
+```
+
+## 🔌 Backend API Connection
+
+The frontend communicates with the backend using Axios.
+
+Backend URL:
+```
+http://localhost:5000/api/products
+```
+
+```
+| Method | Endpoint        | Description      |
+| ------ | --------------- | ---------------- |
+| GET    | `/products`     | Get all products |
+| POST   | `/products`     | Create product   |
+| PUT    | `/products/:id` | Update product   |
+| DELETE | `/products/:id` | Delete product   |
+
+```
+
+# 📝 Features
+```
+Product List
+• Display all products
+• View product details
+• Refresh product list
+
+Create Product
+• Add new product
+• Form validation
+• Submit data to API
+
+Edit Product
+• Select existing product
+• Update product information
+• Save changes
+
+Delete Product
+• Remove product from database
+```
+
+# 🖥️ UI Components
+
+```
+ProductForm
+
+Responsible for:
+
+• Creating products
+• Updating products
+• Handling form inputs
+
+Example: components/ProductForm.jsx
+
+ProductTable
+
+Responsible for:
+
+• Displaying products
+• Edit button
+• Delete button
+
+Example: components/ProductTable.jsx
+
+# 📦 Build For Production
+```
+Create production build: 
+
+npm run build
+npm start
+```
+
+# 🔄 Development Flow
+```
+User
+ |
+ v
+Next.js UI
+ |
+ v
+Axios Request
+ |
+ v
+Express API
+ |
+ v
+Prisma ORM
+ |
+ v
+MySQL Database
+```
+# 🐛 Common Issues
+```
+Check backend server: http://localhost:5000
+
+Make sure .env.local contains: NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+## CORS Error
+```
+Enable CORS in backend:
+
+app.use(cors());
+
+```
+
+## Port Already Used
+```
+Change Next.js port:
+```
+
+# 👨‍💻 Author
+```
+Senior Full Stack Developer
+```

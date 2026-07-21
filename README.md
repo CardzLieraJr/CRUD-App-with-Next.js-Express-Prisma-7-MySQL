@@ -106,6 +106,7 @@ Frontend runs at:
   -------- ------------------- ------------------
   GET      /api/products       Get all products
   POST     /api/products       Create product
+  PUT      /api/products/:id   Update product
   DELETE   /api/products/:id   Delete product
 
 ## Prisma Schema

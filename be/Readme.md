@@ -149,6 +149,7 @@ Server running on port 5000
   -------- -------------------
   GET      /api/products
   POST     /api/products
+  PUT      /api/products/:id
   DELETE   /api/products/:id
 
 ## Useful Commands
