@@ -18,6 +18,7 @@ This frontend connects to a Node.js + Express + Prisma + MySQL backend API.
 ---
 
 ## 📁 Project Structure
+
 ```
 frontend/
 │
@@ -41,7 +42,6 @@ frontend/
 └── README.md
 ```
 
-
 ---
 
 # ⚙️ Installation
@@ -56,6 +56,7 @@ git clone git@github.com:CardzLieraJr/CRUD-App-with-Next.js-Express-Prisma-7-MyS
 
 Go to frontend folder:
 cd fe
+
 ```
 npm install
 ```
@@ -63,26 +64,33 @@ npm install
 # 🔧 Environment Setup
 
 Create a .env.local file:
+
 ```
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
+
 frontend/
 │
 ├── .env.local
 ├── app/
 ├── components/
 └── package.json
+
 ```
 
 # ▶️ Run Development Server
 Start Next.js:
 ```
+
 npm run dev
+
 ```
 
 Application will run:
 ```
+
 http://localhost:3000
+
 ```
 
 ## 🔌 Backend API Connection
@@ -91,10 +99,13 @@ The frontend communicates with the backend using Axios.
 
 Backend URL:
 ```
+
 http://localhost:5000/api/products
+
 ```
 
 ```
+
 | Method | Endpoint        | Description      |
 | ------ | --------------- | ---------------- |
 | GET    | `/products`     | Get all products |
@@ -106,6 +117,7 @@ http://localhost:5000/api/products
 
 # 📝 Features
 ```
+
 Product List
 • Display all products
 • View product details
@@ -123,11 +135,13 @@ Edit Product
 
 Delete Product
 • Remove product from database
+
 ```
 
 # 🖥️ UI Components
 
 ```
+
 ProductForm
 
 Responsible for:
@@ -149,14 +163,16 @@ Responsible for:
 Example: components/ProductTable.jsx
 
 # 📦 Build For Production
+
 ```
-Create production build: 
+Create production build:
 
 npm run build
 npm start
 ```
 
 # 🔄 Development Flow
+
 ```
 User
  |
@@ -175,7 +191,9 @@ Prisma ORM
  v
 MySQL Database
 ```
+
 # 🐛 Common Issues
+
 ```
 Check backend server: http://localhost:5000
 
@@ -183,6 +201,7 @@ Make sure .env.local contains: NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
 ## CORS Error
+
 ```
 Enable CORS in backend:
 
@@ -191,11 +210,13 @@ app.use(cors());
 ```
 
 ## Port Already Used
+
 ```
 Change Next.js port:
 ```
 
 # 👨‍💻 Author
+
 ```
 Senior Full Stack Developer
 ```
